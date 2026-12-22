@@ -1,0 +1,35 @@
+<header class="band top"><b>HiFi-Profis Darmstadt</b><span>Kopfhörer Beratung im Laden</span><button id="frisch">Neue Beratung</button></header>
+<main>
+<section class="band hero">
+ <div class="pick"><h1>Klangprofil für Ihren Kopfhörer</h1>
+  <p>Kopfhörer anschließen, Modell wählen, aufsetzen und vergleichen. Andere Klangeffekte am Gerät vorher bitte ausschalten.</p>
+  <label for="q">Kopfhörer suchen</label><input type="search" id="q" placeholder="Zum Beispiel HD 800 S" autocomplete="off">
+  <ul id="list" aria-label="Kopfhörer"></ul></div>
+ <div class="stage"><div class="who"><img id="art" alt=""><div><h2 id="name"></h2><p id="by"></p><a id="shop" class="hint">Artikel im Shop ansehen</a></div></div>
+  <svg id="curve" role="img" aria-label="Klangkurve des Profils"></svg>
+  <div class="play"><button class="btn" id="play">Hörprobe starten</button>
+   <span class="seg" role="group" aria-label="Vergleich"><button id="m0" aria-pressed="false">Original</button><button id="m1" aria-pressed="false">Klangprofil</button><button id="m2" aria-pressed="true">Klangprofil und Lautsprecher</button></span>
+   <label class="file"><span id="fname">Eigene Musik wählen</span><input type="file" id="file" accept="audio/*"></label></div>
+  <p class="hint" id="msg" role="status">Der Vergleich stimmt nur, wenn Sie dabei genau diesen Kopfhörer tragen. Alle Varianten sind ungefähr gleich laut. Eigene Musik bleibt auf Ihrem Gerät.</p></div>
+</section>
+<section class="band kopf"><div class="mass"><h2>Als stünden Lautsprecher vor Ihnen</h2>
+ <p>Über Kopfhörer spielt die Musik oft mitten im Kopf. Aus Ihren Maßen berechnen wir, wie der Schall zweier Lautsprecher an Ihren Ohren ankäme.</p>
+ <div class="zwei"><div><label for="ku">Kopfumfang in cm</label><input type="number" id="ku" min="48" max="66" step="0.5" inputmode="decimal"><small>Maßband knapp über Augenbrauen und Ohren anlegen.</small></div>
+ <div><label for="oa">Ohrabstand in cm</label><input type="number" id="oa" min="11" max="19" step="0.1" inputmode="decimal"><small>Gerade Strecke zwischen den Gehörgängen. Leer lassen, dann schätzen wir.</small></div></div>
+ <div class="zwei"><div><label for="wi">Abstand der Lautsprecher</label><select id="wi"><option value="40">Eng, 40 Grad</option><option value="60">Normal, 60 Grad</option><option value="80">Weit, 80 Grad</option></select></div>
+ <div><label for="ra">Raumklang <output id="rao"></output></label><input type="range" id="ra" min="0" max="100" step="5"></div></div>
+ <p class="klein" id="km" role="status"></p>
+ <div id="koepfe" hidden><h3>Mit wessen Ohren?</h3><div class="wahl" role="group" aria-label="Kopf"><button data-k="0">Berechnet</button><button data-k="1">Person 1</button><button data-k="2">Person 2</button><button data-k="3">Person 3</button><button data-k="4">Person 4</button><button data-k="5">Person 5</button></div><p class="klein" id="kt" role="status"></p></div></div>
+ <figure><svg id="kopf" viewBox="0 0 460 330" role="img" aria-label="Kopf von oben mit zwei Lautsprechern"></svg><figcaption id="itd"></figcaption></figure></section>
+<section class="band taste"><h2>Nach Ihrem Geschmack anpassen</h2>
+ <div><label for="st">Stärke <output id="sto"></output></label><input type="range" id="st" min="0" max="100" step="5"></div>
+ <div><label for="ba">Bass <output id="bao"></output></label><input type="range" id="ba" min="-6" max="6" step="0.5"></div>
+ <div><label for="ho">Höhen <output id="hoo"></output></label><input type="range" id="ho" min="-6" max="6" step="0.5"></div>
+ <button class="btn k" id="reset">Zurücksetzen</button>
+ <div id="alt" style="grid-column:1/-1"><label for="pr">Messung</label><select id="pr"></select></div>
+</section>
+<section class="band"><h2>Womit hören Sie Musik?</h2><div class="apps" id="apps" role="group" aria-label="App oder Gerät"></div>
+ <div class="how"><div><h3 id="ht"></h3><ol id="hs"></ol></div><div><div id="out"></div><div class="row"><button class="btn" id="copy">Werte kopieren</button><span id="cp" role="status"></span></div></div></div></section>
+</main>
+<footer class="band foot"><div><h3>Woher die Profile stammen</h3><p id="src"></p><p>Ein Klangprofil gleicht den Kopfhörer an eine Zielkurve an. Wie gut das gefällt, ist Geschmackssache. Ihr Hörvermögen wird dabei nicht gemessen.</p><p>„Berechnet“ nutzt ein vereinfachtes Kugelmodell des Kopfes. „Person 1“ bis „Person 5“ nutzen Messungen an echten Köpfen. Ausgesucht wird nach Kopfumfang und Kopfbreite, die Form Ihrer Ohren kennen wir nicht. Ihre Maße werden nicht gespeichert.</p><p>Kopfmessungen: <a href="https://doi.org/10.14279/depositonce-8487">HUTUBS Datenbank</a>, Fabian Brinkmann und andere, TU Berlin, <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, gekürzt, geglättet und links und rechts gemittelt.</p></div>
+ <div><img src="opra.png" alt="OPRA"><p>OPRA ist ein offenes, von der Community gepflegtes Verzeichnis mit Produktdaten und Equalizer Profilen für Kopfhörer. <a href="https://github.com/opra-project/OPRA">Zum Projekt</a></p><p>Daten unter <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>, hier gekürzt und in andere Formate umgerechnet.</p></div></footer>
