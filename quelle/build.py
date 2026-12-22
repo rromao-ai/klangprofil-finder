@@ -4,7 +4,7 @@ Q=os.path.dirname(os.path.abspath(__file__)); rd=lambda f:open(f'{Q}/{f}',encodi
 css,html,js,sor=rd('stil.css'),rd('teil.html'),rd('klang.js'),rd('sortiment.js')
 P='hp-kpf-'
 def ids(t): return re.sub(r'\b(id|for)="([a-z0-9]+)"',lambda m:f'{m[1]}="{P}{m[2]}"',t)
-html=ids(html); css=re.sub(r'#(list|curve|kopf)\b',rf'#{P}\1',css)
+html=ids(html); css=re.sub(r'#(list|curve|kopf|out)\b',rf'#{P}\1',css)
 def scope(c):
     def sel(m):
         if m[1]: return m[1]
@@ -24,8 +24,8 @@ head='''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap">
 '''
-open(f'{Q}/out/index.html','w',encoding='utf8').write(head+'<style>\n'+glob+'body{margin:0;background:var(--bg)}\n'+scoped+'\n</style></head><body>\n<div class="hp-kpf" data-profile="profile.json" data-koepfe="koepfe.json" data-overear="bild-overear.svg" data-inear="bild-inear.svg">\n'+page+'</div>\n<script src="sortiment.js"></script>\n<script>'+js+'</script></body></html>\n')
-for f in ['sortiment.js','profile.json','koepfe.json','opra.png','bild-overear.svg','bild-inear.svg']: shutil.copy(f'{Q}/{f}',f'{Q}/out/{f}')
+open(f'{Q}/out/index.html','w',encoding='utf8').write(head+'<style>\n'+glob+'body{margin:0;background:var(--bg)}\n'+scoped+'\n</style></head><body>\n<div class="hp-kpf" data-profile="profile.json" data-koepfe="koepfe.json" data-overear="bild-overear.svg" data-inear="bild-inear.svg">\n'+page+'</div>\n<script src="sortiment.js"></script>\n<script src="qrcode.js"></script>\n<script>'+js+'</script></body></html>\n')
+for f in ['sortiment.js','profile.json','koepfe.json','qrcode.js','opra.png','bild-overear.svg','bild-inear.svg']: shutil.copy(f'{Q}/{f}',f'{Q}/out/{f}')
 # Fassung für GitHub Pages: Schriften vom eigenen Server, Impressum und Datenschutz, nicht in Suchmaschinen
 if len(sys.argv)>1:
     W=sys.argv[1]; t=open(f'{Q}/out/index.html',encoding='utf8').read()
@@ -35,4 +35,4 @@ if len(sys.argv)>1:
     t=t.replace('</footer>','<p><a href="https://www.hifi-profis-da.de/policies/legal-notice">Impressum</a> · <a href="https://www.hifi-profis-da.de/policies/privacy-policy">Datenschutz</a></p></footer>')
     assert 'fonts.googleapis' not in t and 'Impressum' in t
     open(f'{W}/index.html','w',encoding='utf8').write(t)
-    for f in ['sortiment.js','profile.json','koepfe.json','opra.png','bild-overear.svg','bild-inear.svg']: shutil.copy(f'{Q}/{f}',f'{W}/{f}')
+    for f in ['sortiment.js','profile.json','koepfe.json','qrcode.js','opra.png','bild-overear.svg','bild-inear.svg']: shutil.copy(f'{Q}/{f}',f'{W}/{f}')
